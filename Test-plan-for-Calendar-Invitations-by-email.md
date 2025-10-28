@@ -1,4 +1,4 @@
-# Calendar invitations tests
+# Test plan for Calendar Invitations by email
 
 ## Category 1: Basic Invitation Creation & Sending
 
