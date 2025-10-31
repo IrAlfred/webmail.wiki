@@ -6,7 +6,7 @@ Related task: https://avan.tech/item139612
 
 | # | Action (Scenario Description) | Steps | Expected result | Current Result |
 |---|---|---|---|---|
-| 1. | Create a simple event with a single invitee | 1. Create a new event with title, time, date. <br>2. Add User B as a participant<br>3. Save/Send the invitation |  - An email with a .ics (iCalendar) attachment is sent to User B <br>- The email subject and body clearly indicate it's a calendar invitation. | - |
+| 1. | Create a simple event with a single invitee | 1. Create a new event with title, description, time, date. <br>2. Add User B as a participant<br>3. Save/Send the invitation |  - An email with a .ics (iCalendar) attachment is sent to User B <br>- The email subject and body clearly indicate it's a calendar invitation. | - |
 | 2. | Create an event with multiple (2) invitees | 1. Create an event<br>2. Add two users (eg: alice@example.com, bob@example.com)<br>3. Send the invitation | - All invitees receive the invitation email<br>- The Organizer can see the list of sent invitations | - |
 | 3. | Create an event with multiple (so many) invitees | 1. Create an event<br>2. Add users (preferably the mix of different domains) <br>3. Send the invitation | - All invitees receive the invitation email<br>- The Organizer can see the list of sent invitations | - |
 | 4. | Verify invitation email content | - | - Email contains: Event Title, Organizer, Date, Time (Start/End), Timezone, Location, Description<br>- Clear buttons/links for Accept, Tentative, Decline. | - |
@@ -116,3 +116,6 @@ For user satisfaction, this is a most critical. We should go through all the pre
 | 5. | Outlook.com (Organizer) -> Tiki Calendar (Attendee) |
 | 6. | Kolabnow.com (Organizer) -> Tiki Calendar (Attendee) |
 | 7. | Tiki Calendar (Organizer) -> Tiki Calendar (Attendee) |
+
+
+
