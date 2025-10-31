@@ -17,7 +17,7 @@ Related task: https://avan.tech/item139612
 |---|---|---|---|---|
 | 5. | Create event with internal Tiki user only | 1. Create a new event.<br>2. Add User B (internal Tiki user) as participant.<br>3. Send invitation. | Needs to be explored in Tiki | - |
 | 6.  | Create event with mix: internal + external users | 1. Create event.<br>2. Add User B (internal) + alice@example.com (external).<br>3. Send invitation. | - User B (Needs to explore what's expected)<br>- External user gets email with .ics.<br>- Both appear in organizer's attendee list. | - |
-| 7. | Internal user group invitations (Not implemented in Tiki. Would be nice to have and invitations are sent to all members of the group | - | - | - |
+| 7. | Send calendar invitation to an Internal user group (Not implemented in Tiki. Would be nice to have and invitations are sent to all members of the group) | - | - | - |
 
 
 ## Category 3: Attendee Response Management
