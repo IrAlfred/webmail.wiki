@@ -1,11 +1,13 @@
 # Test plan for Calendar Invitations by email
 
+Related task: https://avan.tech/item139612
+
 ## Category 1: Basic Invitation Creation & Sending
 
 | # | Action (Scenario Description) | Steps | Expected result | Current Result |
 |---|---|---|---|---|
 | 1. | Create a simple event with a single invitee | 1. Create a new event with title, time, date. <br>2. Add User B as a participant<br>3. Save/Send the invitation |  - An email with a .ics (iCalendar) attachment is sent to User B <br>- The email subject and body clearly indicate it's a calendar invitation. | - |
-| 2. | Create an event with multiple (2) invitees | 1. Create an event<br>2. Add two users (eg: alice@gmail.com, bob@example.com)<br>3. Send the invitation | - All invitees receive the invitation email<br>- The Organizer can see the list of sent invitations | - |
+| 2. | Create an event with multiple (2) invitees | 1. Create an event<br>2. Add two users (eg: alice@example.com, bob@example.com)<br>3. Send the invitation | - All invitees receive the invitation email<br>- The Organizer can see the list of sent invitations | - |
 | 3. | Create an event with multiple (so many) invitees | 1. Create an event<br>2. Add users (preferably the mix of different domains) <br>3. Send the invitation | - All invitees receive the invitation email<br>- The Organizer can see the list of sent invitations | - |
 | 4. | Verify invitation email content | - | - Email contains: Event Title, Organizer, Date, Time (Start/End), Timezone, Location, Description<br>- Clear buttons/links for Accept, Tentative, Decline. | - |
 
@@ -14,7 +16,7 @@
 | # | Action (Scenario Description) | Steps | Expected result | Current Result |
 |---|---|---|---|---|
 | 5. | Create event with internal Tiki user only | 1. Create a new event.<br>2. Add User B (internal Tiki user) as participant.<br>3. Send invitation. | Needs to be explored in Tiki | - |
-| 6.  | Create event with mix: internal + external users | 1. Create event.<br>2. Add User B (internal) + alice@gmail.com (external).<br>3. Send invitation. | - User B (Needs to explore what's expected)<br>- External user gets email with .ics.<br>- Both appear in organizer's attendee list. | - |
+| 6.  | Create event with mix: internal + external users | 1. Create event.<br>2. Add User B (internal) + alice@example.com (external).<br>3. Send invitation. | - User B (Needs to explore what's expected)<br>- External user gets email with .ics.<br>- Both appear in organizer's attendee list. | - |
 | 7. | Internal user group invitations (Not implemented in Tiki. Would be nice to have and invitations are sent to all members of the group | - | - | - |
 
 
@@ -113,6 +115,4 @@ For user satisfaction, this is a most critical. We should go through all the pre
 | 4. | Gmail (Organizer) -> Tiki Calendar (Attendee) | 
 | 5. | Outlook.com (Organizer) -> Tiki Calendar (Attendee) |
 | 6. | Kolabnow.com (Organizer) -> Tiki Calendar (Attendee) |
-
-
-
+| 7. | Tiki Calendar (Organizer) -> Tiki Calendar (Attendee) |
