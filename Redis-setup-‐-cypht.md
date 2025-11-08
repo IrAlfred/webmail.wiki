@@ -1,0 +1,110 @@
+# Redis setup - cypht
+
+## Install redis-server
+
+## Start redis-server
+
+## Check status
+
+```
+redis-cli -h 127.0.0.1 -p 6379 ping
+
+//output
+PONG
+```
+
+### Check socket value
+
+```
+redis-cli config get unixsocket*
+
+//output
+1) "unixsocketperm"
+2) "0"
+3) "unixsocket"
+4) ""
+```
+The value of the unix socket is empty in this case `4) ""`.
+
+
+
+## Monitor
+
+```
+redis-cli monitor
+```
+
+
+
+
+# Redis with Docker
+
+```
+# this is a demo of using the production cypht image
+
+services:
+  db:
+    image: mariadb:10
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./data/mysql:/var/lib/mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=root_password
+      - MYSQL_DATABASE=cypht
+      - MYSQL_USER=cypht
+      - MYSQL_PASSWORD=cypht_password
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-ucypht", "-pcypht_password"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - ./data/redis:/data
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD:-}
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  cypht:
+    image: cypht/cypht:2.4.2
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "80:80"
+    environment:
+      - AUTH_USERNAME=admin
+      - AUTH_PASSWORD=admin
+      - DB_CONNECTION_TYPE=host
+      - DB_DRIVER=mysql
+      - DB_HOST=db
+      - DB_NAME=cypht
+      - DB_USER=cypht
+      - DB_PASS=cypht_password
+      - SESSION_TYPE=DB
+      - USER_CONFIG_TYPE=DB
+      # Redis Configuration
+      - ENABLE_REDIS=true
+      - REDIS_SERVER=redis
+      - REDIS_PORT=6379
+      - REDIS_INDEX=1
+      - REDIS_PASS=${REDIS_PASSWORD:-}
+      - REDIS_SOCKET=
+    volumes:
+      - ./data/log/nginx:/var/log/nginx
+      - ./data/log/php:/var/log/php
+      - ./data/log/supervisord:/var/log/supervisord
+      - ./data/fonts:/usr/local/share/cypht/site/fonts
+    restart: unless-stopped
+```
