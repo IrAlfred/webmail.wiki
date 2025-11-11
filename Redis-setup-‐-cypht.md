@@ -2,7 +2,13 @@
 
 ## Overview
 
-Cypht supports Redis as a caching backend to improve performance (actualy in Cypht for imap folder browsing) and session management. This might be extendent to other data in the comming versions. This documentation covers setup for Redis integration.
+Cypht supports Redis as a caching backend to significantly improve performance for IMAP folder browsing and session management. This integration reduces database load and speeds up frequently accessed data operations.
+
+**Current Benefits:**
+
+* Faster IMAP folder list retrieval
+* Improved session management
+* Reduced latency for repeated operations (folders browsing)
 
 ## Install redis-server
 
@@ -73,6 +79,14 @@ Using TCP/IP (Default) you don't need to provide a socket, only redis port is ne
 - REDIS_SERVER=127.0.0.1
 - REDIS_PORT=6379
 - REDIS_SOCKET=
+```
+
+** Session management**
+
+For session management with redis, you need to change session type to redis: 
+
+```
+SESSION_TYPE=redis
 ```
 
 Using Unix socket
