@@ -325,14 +325,7 @@ The script reads your `.env` automatically. It is safe to run on an existing dat
 
 Check `database/migrations/<driver>/` for new `.sql` files after each upgrade to understand what schema changes were made.
 
-### Step 7 — Fix permissions
-
-```bash
-chown -R www-data:www-data "$CYPHT_ROOT"
-chmod 640 "$CYPHT_ROOT/.env"
-```
-
-### Step 8 — Test
+### Step 7 — Test
 
 Log in and verify that your accounts, settings, and preferences are intact.
 
