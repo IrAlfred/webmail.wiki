@@ -287,11 +287,14 @@ tar -xzf vX.Y.Z.tar.gz
 ### Step 3 — Replace application files
 
 ```
-# Remove old application files, preserving .env
+# Remove old application files
 
 # Copy new application files
 
+# Restore the backed up .env file
+cp /path/to/secure/backup/.env.YYYYMMDD /var/www/html/cypht/.env
 ```
+Replace YYYYMMDD with the actual date from the backup file you want to restore (e.g., 20260406). 
 
 > **Note:** `USER_SETTINGS_DIR` and `ATTACHMENT_DIR` live outside the application root by default (`/var/lib/hm3/`), so they are automatically preserved. If you customized these to be inside the application root, exclude them from the `find` command above.
 
