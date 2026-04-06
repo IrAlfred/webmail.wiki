@@ -286,16 +286,11 @@ tar -xzf vX.Y.Z.tar.gz
 
 ### Step 3 — Replace application files
 
-```bash
-CYPHT_ROOT=/var/www/html/cypht
-
+```
 # Remove old application files, preserving .env
-find "$CYPHT_ROOT" -mindepth 1 -maxdepth 1 \
-  ! -name '.env' \
-  -exec rm -rf {} +
 
 # Copy new application files
-cp -r /tmp/cypht-X.Y.Z/. "$CYPHT_ROOT/"
+
 ```
 
 > **Note:** `USER_SETTINGS_DIR` and `ATTACHMENT_DIR` live outside the application root by default (`/var/lib/hm3/`), so they are automatically preserved. If you customized these to be inside the application root, exclude them from the `find` command above.
